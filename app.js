@@ -15,7 +15,7 @@ const name=i=>S.spoil&&i.s==='story'&&!i.gate&&i.c>chNow()?`Chapter ${i.c} missi
 
 // ---------- saving
 let wt=0;
-function pack(){return{t:S.t,v:1,done:Object.keys(S.done).join('\n'),steps:Object.keys(S.steps).join('\n'),pins:Object.keys(S.pins).join('\n'),rest:JSON.stringify({pos:S.pos,cnt:S.cnt,rel:S.rel,pj:S.pj,pl:S.pl,sav:S.sav,chk:S.chk,slots:S.slots,spoil:S.spoil,hide:S.hide,xk:S.xk,con:S.con,nf:S.nf,sk:S.sk,skL:S.skL,pd:S.pd,add:S.add,lr:S.lr,mk:S.mk})}}
+function pack(){return{t:S.t,v:1,done:Object.keys(S.done).join('\n'),steps:Object.keys(S.steps).join('\n'),pins:Object.keys(S.pins).join('\n'),rest:JSON.stringify({pos:S.pos,cnt:S.cnt,rel:S.rel,pj:S.pj,pl:S.pl,sav:S.sav,chk:S.chk,slots:S.slots,spoil:S.spoil,hide:S.hide,xk:S.xk,con:S.con,nf:S.nf,sk:S.sk,skL:S.skL,lt:S.lt,ltn:S.ltn,pd:S.pd,add:S.add,lr:S.lr,mk:S.mk})}}
 function unpack(d){const o=fresh(),set=s=>Object.fromEntries((s||'').split('\n').filter(Boolean).map(k=>[k,1]));o.done=set(d.done);o.steps=set(d.steps);o.pins=set(d.pins);Object.assign(o,JSON.parse(d.rest||'{}'));o.t=d.t||0;return o}
 function edit(fn){fn(S);if(!synced)session.push(fn);save()}
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(synced){clearTimeout(wt);wt=setTimeout(push,1200)}}
@@ -209,12 +209,14 @@ function share(items,T,n){const TI={},P=legNow().leg.P,put=k=>{const o=PD[k],q=o
  for(const t of T)TI[t.id]=tripLeft(t);const C=T.filter(t=>t.mode==='car'),ok=k=>{const p=ptOf(k);return p&&(PD[k]||canGo(k,n))?p:null},near=(a,p)=>Math.hypot(a.x-p.x,a.y-p.y)<6;
  for(let g=0,go=1;go&&g<4;g++){go=0;for(const t of C)TI[t.id]=TI[t.id].filter(k=>{const p=ok(k);if(p&&(items.some(o=>near(o,p))||C.some(u=>u!==t&&TI[u.id].some(q=>{const z=ptOf(q);return z&&near(z,p)})))){put(k);go=1;return 0}return 1})}
  for(const t of C)if(TI[t.id].length<3)TI[t.id]=TI[t.id].filter(k=>{if(ok(k)){put(k);return 0}return 1});return TI}
-function onRound(B,T,leg,TI){const s={x:leg.P[0][0],y:leg.P[0][1]},z=leg.P[leg.P.length-1],e={x:z[0],y:z[1]},N=[...B.map(b=>({A:b,E:b,b})),...T.map(t=>{const L=TI[t.id].map(ptOf).filter(Boolean);return{A:t.sx||L[0]||s,E:L[L.length-1]||s,t,dir:t.mode==='air'?1:0}})],R=tour(N,s,e);
- let pv={x:leg.a[0],y:leg.a[1],n:'where you start'},i=0;return R.map(o=>{let q;if(o.b){o.b.i=++i;o.b.pv=pv;q={t:'place',b:o.b};pv={x:o.b.x,y:o.b.y,n:'the last stop'}}else{const ids=[...TI[o.t.id]];q={t:'trip',trip:o.t,ids:o.f?ids.reverse():ids};const l=o.f?o.A:o.E;pv={x:l.x,y:l.y,n:'the end of that side trip'}}return q})}
+const lastAt=n=>{if(S.lt){const q=S.ltn===n&&doneOf({id:S.lt})&&ptOf(S.lt);return q||null}const k=Object.keys(S.pins).pop(),t=k&&(PD[k]?.l===n||RT.trips.some(t=>t.n===n&&t.ids.includes(k)));return t?ptOf(k):null};
+const inDrive=id=>P&&P.n===S.pos&&P.ST.some(q=>q.t==='place'?q.b.L.some(o=>o.id===id):q.t==='trip'&&q.ids.includes(id)),here=(s,id)=>{if(inDrive(id)&&ptOf(id)){s.lt=id;s.ltn=P.n}};
+function onRound(B,T,leg,TI,here){const s=here||{x:leg.P[0][0],y:leg.P[0][1]},z=leg.P[leg.P.length-1],e={x:z[0],y:z[1]},N=[...B.map(b=>({A:b,E:b,b})),...T.map(t=>{const L=TI[t.id].map(ptOf).filter(Boolean);return{A:t.sx||L[0]||s,E:L[L.length-1]||s,t,dir:t.mode==='air'?1:0}})],R=tour(N,s,e);
+ let pv=here?{...here,n:'the last thing you ticked'}:{x:leg.a[0],y:leg.a[1],n:'where you start'},i=0;return R.map(o=>{let q;if(o.b){o.b.i=++i;o.b.pv=pv;q={t:'place',b:o.b};pv={x:o.b.x,y:o.b.y,n:'the last stop'}}else{const ids=[...TI[o.t.id]];q={t:'trip',trip:o.t,ids:o.f?ids.reverse():ids};const l=o.f?o.A:o.E;pv={x:l.x,y:l.y,n:'the end of that side trip'}}return q})}
 const CN={ub:'Bridges',kf:'Knife flights',sj:'Stunt jumps',bj:'Base jumps'};
 function tripCount(t){const K=Object.keys(CN).filter(k=>t.ids.some(i=>PD[i]?.k===k));return K.length?`<p class="soft">${K.map(k=>{const A=PN.filter(p=>p.k===k);return `${CN[k]} so far: <b>${A.filter(p=>S.pins[p.id]).length} of ${A.length}</b>`}).join(' · ')}</p>`:''}
 function plan(force){const{n,leg}=legNow();if(P&&P.n===n&&!force)return P;const items=leg?gather(n,leg):[],CH=k=>k<29?1:k<48?2:3,end=n>=O.length,PT=leg?RT.trips.filter(t=>t.n<n&&(CH(t.n)===CH(n)||n>=49)&&tripLeft(t).length).slice(0,end?99:2):[],T=leg&&!RT.clock?.[n]?.only?[...PT,...RT.trips.filter(t=>t.n===n&&tripLeft(t).length)]:[],TI=leg?share(items,T,n):{},B=leg?blocks(items,leg):[],ev=leg?evsFor(n,leg).sort((a,b)=>worth(b.e)-worth(a.e)||a.at-b.at):[],held=leg?heldFor(n,leg):[];
- VIEW=leg?{n,leg,items,B,ev,held}:null;const RD=!leg?[]:RT.clock?.[n]?.only?B.map(b=>({t:'place',b})):onRound(B,T.filter(t=>TI[t.id].length),leg,TI);if(VIEW&&RD.length)VIEW.B=RD.filter(q=>q.b).map(q=>q.b);const ST=[{t:'prep',free:freeNow(n)},...RD,...(leg&&RT.clock?.[n]?.only?[]:sideSteps(n,leg,end)),{t:'mission'}];P={n,leg,ST,ev,held,end:n>=O.length};cur=null;return P}
+ VIEW=leg?{n,leg,items,B,ev,held}:null;const RD=!leg?[]:RT.clock?.[n]?.only?B.map(b=>({t:'place',b})):onRound(B,T.filter(t=>TI[t.id].length),leg,TI,lastAt(n));if(VIEW&&RD.length)VIEW.B=RD.filter(q=>q.b).map(q=>q.b);const ST=[{t:'prep',free:freeNow(n)},...RD,...(leg&&RT.clock?.[n]?.only?[]:sideSteps(n,leg,end)),{t:'mission'}];P={n,leg,ST,ev,held,end:n>=O.length};cur=null;return P}
 const stKey=s=>s.t==='place'?s.b.L[0].id:s.t==='trip'?s.trip.id:s.t==='list'?s.key:s.t;
 const stDone=s=>s.t==='prep'?S.pd===P.n:s.t==='place'?s.b.L.every(o=>doneOf(o)||S.nf[o.id]):s.t==='trip'?!s.ids.some(k=>!doneOf({id:k})):s.t==='list'?s.ids.every(k=>listDone(s.kind,k)):false;
 const stSkip=s=>S.skL===P.n&&(S.sk||{})[stKey(s)];
@@ -437,7 +439,7 @@ function slots(){$('slots').innerHTML=SLOTS.map((t,n)=>`<div class="slot"><b>${n
 function all(){P=null;where();tabs();view()}
 
 // ---------- events
-const setDone=(id,on)=>edit(s=>{on?s.done[id]=1:delete s.done[id]});const setPin=(id,on)=>edit(s=>{on?s.pins[id]=1:delete s.pins[id]});
+const setDone=(id,on)=>edit(s=>{if(on){s.done[id]=1;here(s,id)}else delete s.done[id]});const setPin=(id,on)=>edit(s=>{if(on){s.pins[id]=1;here(s,id)}else delete s.pins[id]});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset,on=t.checked,mark=q=>document.querySelectorAll(q).forEach(x=>{x.checked=on;x.closest('.it,li,.thing')?.classList.toggle('ok',on)});
  if(d.done){setDone(d.done,on);if(S.nf[d.done])edit(s=>{delete s.nf[d.done]});mark(`[data-done="${d.done}"]`);lines();verdict();draw()}
  else if(d.pin){setPin(d.pin,on);if(S.nf[d.pin])edit(s=>{delete s.nf[d.pin]});mark(`[data-pin="${d.pin}"]`);lines();draw()}
@@ -461,7 +463,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b
  if(d.learn)learnTopic(d.learn);else if(d.open)open_(d.open);else if(mapClick(b,d)){}
  else if(d.con){edit(s=>{s.con=d.con});where();view()}
  else if(d.st){cur=+d.st;seeAll=0;show(1)}
- else if(d.ok){const k=+d.ok,st=P.ST[k];edit(s=>{if(st.t==='prep')s.pd=P.n;else if(st.t==='place')st.b.L.forEach(o=>{if(PD[o.id])s.pins[o.id]=1;else s.done[o.id]=1})});if((st.t==='trip'||st.t==='list')&&!stDone(st))skipOn(k,s=>{s.sk[stKey(st)]=1});const nx=P.ST.findIndex((s,i)=>i>k&&!stDone(s)&&!stSkip(s));cur=nx<0?P.ST.length-1:nx;seeAll=0;show(1)}
+ else if(d.ok){const k=+d.ok,st=P.ST[k];edit(s=>{if(st.t==='prep')s.pd=P.n;else if(st.t==='place')st.b.L.forEach(o=>{if(PD[o.id])s.pins[o.id]=1;else s.done[o.id]=1;here(s,o.id)})});if((st.t==='trip'||st.t==='list')&&!stDone(st))skipOn(k,s=>{s.sk[stKey(st)]=1});const nx=P.ST.findIndex((s,i)=>i>k&&!stDone(s)&&!stSkip(s));cur=nx<0?P.ST.length-1:nx;seeAll=0;show(1)}
  else if(d.skip){const k=+d.skip;skipOn(k,s=>{s.sk[stKey(P.ST[k])]=1});const nx=P.ST.findIndex((s,i)=>i>k&&!stDone(s)&&!stSkip(s));cur=nx<0?P.ST.length-1:nx;show(1)}
  else if(d.nf){const k=+d.nf,st=P.ST[k];edit(s=>st.b.L.forEach(o=>{if(!doneOf(o))s.nf[o.id]=1}));const nx=P.ST.findIndex((s,i)=>i>k&&!stDone(s)&&!stSkip(s));cur=nx<0?P.ST.length-1:nx;show(1);cap('<p><strong>Noted.</strong> It is under My run, so you can try again later. Do not spend more than ten minutes on one spot.</p>')}
  else if(d.nx!==undefined)next();
