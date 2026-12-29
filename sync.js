@@ -1,6 +1,6 @@
 // Sync between your own devices through a private GitHub gist. No Claude needed.
 // The key stays in this browser only. It is sent to api.github.com and nowhere else.
-(()=>{const VER='29 Dec 2026, 01:37',K='gta6-sync-key',F='gta6-perfect-run.json',A='https://api.github.com/gists';let gist=null,last='',bad='',wait=null;
+(()=>{const VER='29 Dec 2026, 12:07',K='gta6-sync-key',F='gta6-perfect-run.json',A='https://api.github.com/gists';let gist=null,last='',bad='',wait=null;
 const key=()=>{try{return localStorage.getItem(K)||''}catch{return''}};
 const call=async(u,o={})=>{const r=await fetch(u,{cache:'no-store',...o,headers:{Authorization:'Bearer '+key(),Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(o.body?{'Content-Type':'application/json'}:{})}});if(!r.ok)throw new Error('GitHub answered '+r.status);return r.json()};
 const find=async()=>{if(gist)return gist;for(let p=1;p<6;p++){const l=await call(A+'?per_page=100&page='+p);const g=l.find(x=>x.files&&x.files[F]);if(g)return gist=g.id;if(l.length<100)break}return null};
