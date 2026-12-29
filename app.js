@@ -218,11 +218,13 @@ function tripCount(t){const K=Object.keys(CN).filter(k=>t.ids.some(i=>PD[i]?.k==
 function plan(force){const{n,leg}=legNow();if(P&&P.n===n&&!force)return P;const items=leg?gather(n,leg):[],CH=k=>k<29?1:k<48?2:3,end=n>=O.length,PT=leg?RT.trips.filter(t=>t.n<n&&(CH(t.n)===CH(n)||n>=49)&&tripLeft(t).length).slice(0,end?99:2):[],T=leg&&!RT.clock?.[n]?.only?[...PT,...RT.trips.filter(t=>t.n===n&&tripLeft(t).length)]:[],TI=leg?share(items,T,n):{},B=leg?blocks(items,leg):[],ev=leg?evsFor(n,leg).sort((a,b)=>worth(b.e)-worth(a.e)||a.at-b.at):[],held=leg?heldFor(n,leg):[];
  VIEW=leg?{n,leg,items,B,ev,held}:null;const RD=!leg?[]:RT.clock?.[n]?.only?B.map(b=>({t:'place',b})):onRound(B,T.filter(t=>TI[t.id].length),leg,TI,lastAt(n));if(VIEW&&RD.length)VIEW.B=RD.filter(q=>q.b).map(q=>q.b);const ST=[{t:'prep',free:freeNow(n)},...RD,...(leg&&RT.clock?.[n]?.only?[]:sideSteps(n,leg,end)),{t:'mission'}];P={n,leg,ST,ev,held,end:n>=O.length};P.L=oneList(P,T);P.k=0;cur=null;return P}
 // one page: the whole drive as one list, in one order. Ticked things stay until the next mission
-function oneList(p,T){const n=p.n,o=[],in_=new Set(),add=id=>{if(in_.has(id)||S.nf[id]&&!doneOf({id}))return;in_.add(id);o.push({id})};
+// places that are one visit: one row, one tick
+const JOIN={'events-egg-crab':'side-secret-pelican'},joined=id=>JOIN[id]&&!S.done[JOIN[id]];
+function oneList(p,T){const n=p.n,o=[],in_=new Set(),add=id=>{if(joined(id)||in_.has(id)||S.nf[id]&&!doneOf({id}))return;in_.add(id);o.push({id})};
  for(const q of p.ST){if(q.t==='prep')q.free.forEach(f=>add(f.id));else if(q.t==='place')q.b.L.forEach(x=>add(x.id));
   else if(q.t==='trip'){const L=q.ids.filter(k=>PD[k]||RT.stops[k]&&canGo(k,n));if(!L.length)continue;const m=q.trip.mode!=='car';if(m)o.push({h:'@'+q.trip.id});L.forEach(add);if(m)o.push({h:'@back'})}}
  const sv=S.rt&&S.rt.n===n?S.rt.o:null;if(!sv)return o;const old=new Set(sv),K=[];
- for(const k of sv)if(k[0]==='@')K.push({h:k});else if(PD[k]||D[k]&&(S.done[k]||in_.has(k)))K.push({id:k});
+ for(const k of sv)if(JOIN[k])continue;else if(k[0]==='@')K.push({h:k});else if(PD[k]||D[k]&&(S.done[k]||in_.has(k)))K.push({id:k});
  let tail=o.filter(x=>x.id&&!old.has(x.id));return[...K,...tail]}
 const lp=o=>o.id?ptOf(o.id):null,nextOpen=()=>P.L.find(o=>o.id&&!doneOf(o)),short=(t,n=120)=>{t=String(t||'').trim();if(t.length<=n)return t;const c=t.slice(0,n);return c.slice(0,c.lastIndexOf(' '))+'…'};
 function oneRow(o,k,open,warned){const p=PD[o.id],i=D[o.id],q=RT.stops[o.id]||{},ok=doneOf(o),t=p&&KT[p.k][0],nm=p?(p.n.toLowerCase().startsWith(t.toLowerCase().slice(0,6))?p.n:t+': '+p.n):name(i),w=!p&&RT.who[o.id],at=lp(o);
@@ -464,7 +466,7 @@ function slots(){$('slots').innerHTML=SLOTS.map((t,n)=>`<div class="slot"><b>${n
 function all(){P=null;where();tabs();view()}
 
 // ---------- events
-const setDone=(id,on)=>edit(s=>{if(on){s.done[id]=1;here(s,id)}else delete s.done[id]});const setPin=(id,on)=>edit(s=>{if(on){s.pins[id]=1;here(s,id)}else delete s.pins[id]});
+const setDone=(id,on)=>edit(s=>{for(const k in JOIN)if(JOIN[k]===id)on?s.done[k]=1:delete s.done[k];if(on){s.done[id]=1;here(s,id)}else delete s.done[id]});const setPin=(id,on)=>edit(s=>{if(on){s.pins[id]=1;here(s,id)}else delete s.pins[id]});
 document.addEventListener('change',e=>{const t=e.target,d=t.dataset,on=t.checked,mark=q=>document.querySelectorAll(q).forEach(x=>{x.checked=on;x.closest('.it,li,.thing')?.classList.toggle('ok',on)});
  if(d.done){setDone(d.done,on);if(S.nf[d.done])edit(s=>{delete s.nf[d.done]});mark(`[data-done="${d.done}"]`);lines();verdict();draw();ticked(d.done)}
  else if(d.pin){setPin(d.pin,on);if(S.nf[d.pin])edit(s=>{delete s.nf[d.pin]});mark(`[data-pin="${d.pin}"]`);lines();draw();ticked(d.pin)}
