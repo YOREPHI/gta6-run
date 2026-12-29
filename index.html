@@ -13,7 +13,18 @@ button,select,input,textarea{font:inherit;color:inherit}button,select,input:not(
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}.hit{background:var(--hot);color:#f3ecf2;border-color:transparent;font-weight:700;box-shadow:0 0 0 1px #ffffff14 inset}
 input[type=checkbox]{width:26px;height:26px;accent-color:#a8527c;flex:none;margin:0}a{color:var(--good);overflow-wrap:anywhere}.soft{color:var(--soft)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body>
+</style><style id="up2">
+.mapbig nav,.mapbig .card,.mapbig .dots,.mapbig .evb,.mapbig .where{visibility:hidden}.mapbig .side{z-index:80}.mbg .mb{top:max(8px,env(safe-area-inset-top))}
+.ic{fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.2em}
+.ich{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--k);color:#fff;flex:none;box-shadow:inset 0 1px 0 #ffffff33,0 1px 3px #0007}.ich.b{width:46px;height:46px;border-radius:13px}
+.card h2{display:flex;align-items:center;gap:12px}.thing h3{display:flex;align-items:center;gap:10px}.thing .ich{margin:0}.thing.ok .ich,.it.ok .ich{opacity:.45}
+.mapb{margin:8px 0}.mapb .go,.go .ic{vertical-align:middle}.mapb .go{display:inline-flex;align-items:center;gap:7px}
+.dots button{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border:1.5px solid var(--k)}.dots button .ic{color:var(--k);filter:brightness(1.35)}.dots button.on .ic,.dots button.ok .ic{color:inherit;filter:none}.dots button b{font-weight:700}
+#tabs a{display:inline-flex;align-items:center;gap:7px}.chip .ich,.it>.ich{width:26px;height:26px;border-radius:8px}.chip .ich{margin-inline:2px 4px}.it>.ich{margin-top:2px}.it>.ich .ic,.chip .ich .ic{width:17px;height:17px}
+.card{box-shadow:0 10px 30px #0006}.mapw canvas{border-color:#3a3148;box-shadow:0 10px 30px #0006}.mb button{border-radius:10px;backdrop-filter:blur(6px)}
+@media(max-width:560px){#tabs a .ic{display:none}.ich.b{width:38px;height:38px}}
+</style>
+</head><body>
 <style>
 .hero{position:relative;background:#1b0b3a;color:#fff}.hero h1{color:#efe8f1;text-shadow:0 2px 6px #000c}.scene{filter:brightness(.55) saturate(.75)}.scene{display:block;width:100%;height:112px}.hero .top{position:absolute;inset:0;display:flex;align-items:flex-start;gap:12px;padding-top:14px}.hero h1{flex:1;font-size:clamp(28px,6vw,40px)}
 .seg{display:flex;border-radius:8px;overflow:hidden;border:1.5px solid #ffffff55}.seg button{border:0;border-radius:0;min-height:38px;padding:4px 12px;background:#1b0b3acc;color:#fff}.seg button.on{background:var(--hot);color:#f3ecf2}
@@ -54,7 +65,7 @@ dialog{border:1px solid #3a2e47;border-radius:12px;padding:0;width:min(720px,cal
 footer{padding-block:20px 50px;font-size:15px}textarea{width:100%;min-height:90px}
 </style>
 <main class="band" id="view"><p>Loading your guide…</p></main>
-<footer class="band"><p id="sync" class="soft"></p><p class="soft">Map data: <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map by fbritoferreira</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap by jeanropke</a>, <a href="https://gta6help.com/map/data/">GTA6Help</a> (CC BY 4.0) and <a href="https://map.gtadb.org">GTA VI Landmarks Data</a> (CC BY 4.0). The map pictures are from Open GTA 6 Map, repacked into larger sheets. Data merged, cleaned and simplified for this page.</p></footer>
+<footer class="band"><p id="sync" class="soft"></p><p class="soft">Map data: <a href="https://github.com/fbritoferreira/gta6">Open GTA 6 Map by fbritoferreira</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://jeanropke.github.io/GTAVIMap/">GTAVIMap by jeanropke</a>, <a href="https://gta6help.com/map/data/">GTA6Help</a> (CC BY 4.0) and <a href="https://map.gtadb.org">GTA VI Landmarks Data</a> (CC BY 4.0). The map pictures are from Open GTA 6 Map, repacked into larger sheets. Data merged, cleaned and simplified for this page. Icons: <a href="https://lucide.dev">Lucide</a> (ISC).</p></footer>
 <dialog id="dlg" aria-label="Details"><div class="dh"><h2 id="dt"></h2><button id="dx">Close</button></div><div class="db" id="dbd"></div></dialog>
 <script src="sync.js"></script><script src="plan.js"></script><script src="app.js"></script>
 </body></html>
