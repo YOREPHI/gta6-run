@@ -908,7 +908,7 @@
 {"id":"sj101","k":"sj","n":"Goliath Global Quarry Lakeside Stunt Jump","x":364.36,"y":544.05,"a":"Mariana County","d":"Challenge: Land the jump using any stolen Bravado Bison.","l":100,"ph":"stunt-jump-102"},
 {"id":"sj102","k":"sj","n":"Go Postal Stunt Jump","x":411.59,"y":544.66,"a":"Vice City International Airport","d":"Challenge: Land the jump going over 100mph.","l":53,"ph":"stunt-jump-103"},
 {"id":"sj103","k":"sj","n":"Vice City Parking Department Salton Stunt Jump","x":467.67,"y":545.56,"a":"Salton","d":"Challenge: Land the jump on Interstate 35.","l":64,"ph":"stunt-jump-104"},
-{"id":"sj104","k":"sj","n":"Goliath Global Quarry Storage Stunt Jump","x":386.62,"y":546.73,"a":"Mariana County","d":"Challenge: Land a backflip with your partner.","l":11,"t":"t20"},
+{"id":"sj104","k":"sj","n":"Goliath Global Quarry Storage Stunt Jump","x":386.62,"y":546.73,"a":"Mariana County","d":"Challenge: Land a backflip with your partner. Jason and Lucia both have to be in the vehicle, so this one waits for Chapter 3.","l":56},
 {"id":"sj105","k":"sj","n":"Tequesta MVP Park Stunt Jump","x":487.74,"y":549.4,"a":"Tequesta","d":"Challenge: Land the jump going over 50mph.","l":85,"ph":"stunt-jump-106"},
 {"id":"sj106","k":"sj","n":"Goliath Global Quarry Heap Stunt Jump","x":378.46,"y":549.5,"a":"Mariana County","d":"Challenge: Land the jump with a distance over 80ft.","l":11,"t":"t20","ph":"stunt-jump-107"},
 {"id":"sj107","k":"sj","n":"DTH Depot Parking Stunt Jump","x":455.17,"y":550.86,"a":"Vice City International Airport","d":"Challenge: Land the jump over the lower rooftop with a 4-star wanted level.","l":103,"ph":"stunt-jump-108"},
