@@ -1,4 +1,4 @@
-const C='gta6-run-5',M='gta6-map-1',F=["./", "app.js", "events.json", "extras.json", "index.html", "items.json", "learn.json", "marks.json", "names.json", "order.json", "pins.json", "plan.js", "route.json", "gamemap.json", "sync.js", "manifest.webmanifest", "icon-180.png"];
+const C='gta6-run-6',M='gta6-map-1',F=["./", "app.js", "events.json", "extras.json", "index.html", "items.json", "learn.json", "marks.json", "names.json", "order.json", "pins.json", "plan.js", "route.json", "gamemap.json", "roads.bin", "sync.js", "manifest.webmanifest", "icon-180.png"];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(async c=>{for(let i=0;i<F.length;i+=12)await c.addAll(F.slice(i,i+12))}).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&x!==M).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // newest file when online, saved copy when offline; map pictures from the saved copy first
