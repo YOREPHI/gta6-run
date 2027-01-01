@@ -42,7 +42,7 @@ const PLAN=[
 ["Permanent manual save.","story12-ponr-checking-out"]]},
 {gate:'story345-pnr-cartel-heist',name:'End of Chapter 3',ch:3,why:"The most crowded stretch. Seven things here have earlier deadlines than the heist itself.",steps:[
 ["Family Savings to $100,000 before Credit Check, for the interest boost.","meta-family-savings-goal-100-000"],
-["1010's post appears on Snapmatic: open it at once and shoot all five murals before Sinfrontera National Bank.","side-murals"],
+["1010's post is on Snapmatic right after Dealer's Choice: open it at once and shoot all five murals before Car Service.","side-murals"],
 ["Kyle: save before his last job, then spare him.","side-kyle-3"],
 ["Kirk: question and threaten him first, then dart Mr. Mangrove. That is the $10,000 route.","side-kirk-3"],
 ["Halifax: hand him the statue, then see all three parts through.","side-halifax-1"],
