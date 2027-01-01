@@ -89,13 +89,12 @@ const PLAN=[
 ["Family Savings to $2,000,000 before Protective Custody.","meta-family-savings-goal-2-000-000"],
 ["Both criminal profiles at Professional: no civilian or police deaths during your money runs."],
 ["Relationship at 4 of 4."],
+["The last drive shows everything in this guide that is still open. Empty it first: nothing should be left when you go through the door."],
+["See the other endings now, each from its own save, and keep the best one for last.","story345-see-all-plan"],
 ["Manual save outside the door, in its own slot.","story345-pnr-abes-door"]]},
-{gate:null,name:'After the credits',ch:5,why:"You are put back outside Abe's door with free roam. Every one of the 35 lines can still be finished.",steps:[
-["Open Progress > Stats > 100% Completion and type the numbers into the list below."],
-["Clear the lines with zero slack first: 39 gang sites, 22 banks, 8 vaults, 7 Payday Loans, 33 dives, 42 range golds, 42 drone trials, 15 decks."],
-["Then the lines with slack: cards, WAiNK, stunts, animals, vehicles, styles, weapons."],
-["Leave challenges for last: most fill along the way."],
-["Replay the finale from your saves to see the other endings, and play the best one last.","story345-see-all-plan"],
-["Try cheats only in a throwaway session after 100%. They switch off saving and trophies.","meta-never-save-play-with-cheats"]]}
+{gate:null,name:'After the credits',ch:5,why:"Only these few things can not exist before the first credits. Everything else is already done on the last drive before Abe's door.",steps:[
+["Hamlet: the garage behind the gun store is open now. Take Brian's 1922 and Jason's old car.","gn-brian-s-1922"],
+["Open Progress > Stats > 100% Completion. The page shows only now. Every line should be full.","hundred-reward"],
+["Play the last two missions once more with the best ending. These credits are the last thing you see.","story345-end-best"]]}
 ];
 const SLOTS=["Before collecting Lucia from prison","End of Chapter 1, before Recalibration (keep forever)","End of Chapter 2, before the bathroom door (keep forever)","Before Bricked Up, in case the gang site locks","Before The Cartel Heist (keep forever)","Before Making Gainz","Before Power Play","Before the Y Hotel front desk note (keep forever)","Low relationship save for the other endings","Abe's door, 4 of 4, under $2,000,000","Abe's door, everything ready: the best ending","Right before any one-time event, choice or payment","Working save A","Working save B","Working save C"];
